@@ -1,0 +1,20 @@
+# Блогийн үндсэн тохиргоо. Энд өөрчилсөн зүйл бүх хуудсанд тусна.
+title: Мягмарсүрэн
+tagline: Эмчийн тэмдэглэл
+description: Эрүүл мэнд, судалгаа, технологи, номын тухай ойлгомжтой бичнэ.
+url: "https://shmikah.github.io"
+baseurl: ""            # Repo өөр нэртэй бол "/repo-нэр" гэж бичнэ
+github: ShMikah
+
+# Нүүр хуудсан дээрх ангиллууд
+angilal: [Эрүүл мэнд, Судалгаа, Технологи, Ном]
+
+lang: mn
+timezone: Asia/Ulaanbaatar
+future: true
+permalink: /:title/
+plugins: [jekyll-feed, jekyll-sitemap]
+exclude: [README.md]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }

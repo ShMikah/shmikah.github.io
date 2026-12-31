@@ -1,0 +1,67 @@
+---
+layout: default
+---
+<section class="wrap hero">
+  <h1>{{ site.tagline }}</h1>
+  <p>{{ site.description }}</p>
+</section>
+
+<section class="strip" aria-label="Сүүлийн нийтлэлүүд">
+  <div class="beats">
+    {% for post in site.posts limit: 4 %}{% assign words = post.content | strip_html | number_of_words %}{% assign lift = words | divided_by: 3 | at_most: 85 %}{% assign peak = 100 | minus: lift | minus: 5 %}
+    <a class="beat" href="{{ post.url | relative_url }}">
+      <span class="trace" aria-hidden="true"><svg width="150" height="150" viewBox="0 0 150 150"><path d="M0 100H22C28 100 29 90 35 90S42 100 48 100H58L62 107L70 {{ peak }}L78 124L83 100H98C106 100 109 82 118 82S130 100 138 100H150"/></svg><i></i></span>
+      <span class="beat-title">{{ post.title }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+<p class="wrap strip-note">Цохилт бүр нэг нийтлэл. Урт нийтлэлийн цохилт өндөр.</p>
+
+<section class="wrap" id="niitlel">
+  <div class="bar">
+    <h2>Нийтлэл</h2>
+    <input id="q" type="search" placeholder="Нийтлэл хайх" aria-label="Нийтлэл хайх">
+  </div>
+  <div class="filters" role="group" aria-label="Ангиллаар шүүх">
+    <button type="button" aria-pressed="true" data-cat="">Бүгд</button>
+    {% for a in site.angilal %}<button type="button" aria-pressed="false" data-cat="{{ a }}">{{ a }}</button>
+    {% endfor %}
+  </div>
+  <ol class="posts">
+    {% for post in site.posts %}
+    <li data-cat="{{ post.category }}">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+      <div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p>{{ post.description }}</p>
+        <span class="cat">{{ post.category }}</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <p id="none" role="status" hidden>Тохирох нийтлэл олдсонгүй. Өөр үгээр хайх эсвэл «Бүгд» ангиллыг сонгоно уу.</p>
+</section>
+<script>
+(function () {
+  var q = document.getElementById('q'), none = document.getElementById('none'), cat = '';
+  var items = [].slice.call(document.querySelectorAll('.posts li'));
+  var btns = [].slice.call(document.querySelectorAll('.filters button'));
+  function run() {
+    var s = q.value.trim().toLowerCase(), n = 0;
+    items.forEach(function (li) {
+      var ok = (!cat || li.dataset.cat === cat) && li.textContent.toLowerCase().indexOf(s) > -1;
+      li.hidden = !ok; if (ok) n++;
+    });
+    none.hidden = n > 0;
+  }
+  q.addEventListener('input', run);
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      cat = b.dataset.cat;
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      run();
+    });
+  });
+})();
+</script>
